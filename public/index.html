@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ================================================================
-   PARU PARU — Streaming Website v3.0
+   AVENGERS - DOOMSDAY — Streaming Website v4.0
    Theme: Material 3 · Monochromatic Teal · Dark
    Copyright © 2024 Purtunatu (wanito). All rights reserved.
    Unauthorized copying, distribution, or reproduction prohibited.
@@ -19,9 +19,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* ============================================================
-     MATERIAL 3 · MONOCHROMATIC TEAL · DARK
-     ============================================================ */
   :root {
     --md-primary:              #4FD8EB;
     --md-on-primary:           #00363D;
@@ -89,7 +86,7 @@
   }
   .app-title span { color: var(--md-primary); }
 
-  /* ============ HERO / PLAYER ============ */
+  /* ============ PLAYER ============ */
   .hero {
     max-width: 1280px;
     margin: 0 auto;
@@ -353,7 +350,7 @@
 
 <header class="app-bar">
   <div class="brand-dot"></div>
-  <div class="app-title">Paru <span>Paru</span></div>
+  <div class="app-title">Avengers <span>Doomsday</span></div>
 </header>
 
 <main>
@@ -361,7 +358,7 @@
     <div class="player-wrapper" id="playerWrapper">
       <video
         id="video"
-        preload="metadata"
+        preload="auto"
         playsinline
         webkit-playsinline
         controlsList="nodownload noremoteplayback noplaybackrate nopictureinpicture"
@@ -443,7 +440,7 @@
 
     <footer class="copyright-footer">
       <p>Developer: <span class="dev-name">Purtunatu</span> · known as wanito</p>
-      <p>© Known as wanito. All rights reserved.</p>
+      <p>© Avengers - Doomsday. All rights reserved.</p>
     </footer>
   </section>
 </main>
@@ -455,76 +452,33 @@
   // ==========================================================
   // ANTI-INSPECT GUARDS
   // ==========================================================
-
-  // 1. Disable right-click
   document.addEventListener('contextmenu', e => {
     e.preventDefault();
     return false;
   }, true);
 
-  // 2. Block dangerous shortcuts
   document.addEventListener('keydown', e => {
     const k = e.key;
-
-    // F12
-    if (k === 'F12') {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+Shift+I/J/C (DevTools)
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
-        ['I','J','C','i','j','c'].includes(k)) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+U (view source)
-    if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 'U')) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+S (save)
-    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'S')) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+P (print)
-    if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P')) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Mac DevTools
-    if (e.metaKey && e.altKey && ['I','J','C','i','j','c'].includes(k)) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Mac view source
-    if (e.metaKey && e.altKey && (k === 'u' || k === 'U')) {
-      e.preventDefault();
-      return false;
-    }
+    if (k === 'F12') { e.preventDefault(); return false; }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I','J','C','i','j','c'].includes(k)) { e.preventDefault(); return false; }
+    if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 'U')) { e.preventDefault(); return false; }
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'S')) { e.preventDefault(); return false; }
+    if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P')) { e.preventDefault(); return false; }
+    if (e.metaKey && e.altKey && ['I','J','C','i','j','c'].includes(k)) { e.preventDefault(); return false; }
+    if (e.metaKey && e.altKey && (k === 'u' || k === 'U')) { e.preventDefault(); return false; }
   }, true);
 
-  // 3. Block copy / cut / paste
   ['copy','cut','paste'].forEach(ev => {
     document.addEventListener(ev, e => e.preventDefault());
   });
 
-  // 4. Block drag
   document.addEventListener('dragstart', e => e.preventDefault());
 
-  // 5. DevTools detection (heuristic)
   let devtoolsTriggered = false;
   setInterval(() => {
     if (devtoolsTriggered) return;
     const wDiff = window.outerWidth - window.innerWidth;
     const hDiff = window.outerHeight - window.innerHeight;
-
     if (wDiff > 160 || hDiff > 160) {
       devtoolsTriggered = true;
       document.body.innerHTML =
@@ -535,26 +489,18 @@
     }
   }, 1000);
 
-  // 6. Console watermark
   try {
     console.log('%c⚠️ STOP', 'color:#FFB4AB;font-size:48px;font-weight:bold;');
-    console.log('%cThis site is protected. Do not attempt to copy code or video.',
-      'color:#E0F3F6;font-size:14px;');
-    console.log('%cDeveloper: Purtunatu / wanito',
-      'color:#4FD8EB;font-size:14px;');
+    console.log('%cThis site is protected. Do not attempt to copy code or video.', 'color:#E0F3F6;font-size:14px;');
+    console.log('%cDeveloper: Purtunatu / wanito', 'color:#4FD8EB;font-size:14px;');
   } catch (_) {}
 
-  // 7. Periodically clear console
-  setInterval(() => {
-    try { console.clear(); } catch (_) {}
-  }, 5000);
+  setInterval(() => { try { console.clear(); } catch (_) {} }, 5000);
 
-  // 8. Anti-iframe embedding
   if (window.top !== window.self) {
     try { window.top.location = window.self.location; } catch (_) {}
   }
 
-  // 9. Block automated browsers
   if (navigator.webdriver) {
     document.body.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A1214;color:#FFB4AB;font-family:Roboto,sans-serif;text-align:center;padding:24px;">' +
@@ -562,11 +508,10 @@
     return;
   }
 
-  // 10. Developer fingerprint
   window.__PARU_DEV__ = Object.freeze({
     developer: 'Purtunatu',
     alias: 'wanito',
-    build: '3.0.0',
+    build: '4.0.0',
     ts: Date.now()
   });
 })();
@@ -575,10 +520,6 @@
 <script nonce="__NONCE__">
 (function () {
   'use strict';
-
-  // ==========================================================
-  // PLAYER + STREAMING
-  // ==========================================================
 
   const video        = document.getElementById('video');
   const wrapper      = document.getElementById('playerWrapper');
@@ -608,8 +549,7 @@
   function fmt(t) {
     if (!isFinite(t) || t < 0) return '0:00';
     t = Math.floor(t);
-    const m = Math.floor(t / 60);
-    const s = t % 60;
+    const m = Math.floor(t / 60), s = t % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
@@ -659,7 +599,7 @@
     video.muted = !video.muted;
   });
 
-  // ---- FULLSCREEN + LANDSCAPE LOCK ----
+  // ---- FULLSCREEN + LANDSCAPE ----
   fsBtn.addEventListener('click', async e => {
     e.stopPropagation();
     const isFs = document.fullscreenElement || document.webkitFullscreenElement;
@@ -699,7 +639,7 @@
     timeDisplay.textContent = fmt(c) + ' / ' + fmt(d);
 
     if (c > 5 && d > 0 && c < d - 5) {
-      try { localStorage.setItem('pp_resume', String(c)); } catch (_) {}
+      try { localStorage.setItem('adv_resume', String(c)); } catch (_) {}
     }
   });
 
@@ -707,7 +647,7 @@
     timeDisplay.textContent = '0:00 / ' + fmt(video.duration);
 
     try {
-      const saved = parseFloat(localStorage.getItem('pp_resume') || '0');
+      const saved = parseFloat(localStorage.getItem('adv_resume') || '0');
       if (saved > 5 && video.duration && saved < video.duration - 5) {
         video.currentTime = saved;
       }
@@ -753,7 +693,7 @@
     seeking = false;
   });
 
-  // ---- LOADING STATE ----
+  // ---- LOADING ----
   video.addEventListener('waiting', () => loadingOv.classList.add('show'));
   video.addEventListener('playing', () => loadingOv.classList.remove('show'));
   video.addEventListener('canplay', () => loadingOv.classList.remove('show'));
@@ -816,21 +756,20 @@
   });
 
   // ==========================================================
-  // ROBUST VIDEO LOADING
-  // Try session first → server video → relative fallbacks
+  // ROBUST VIDEO LOADING (video.mp4 primary)
   // ==========================================================
   const candidates = [
     '/video/video.mp4',
-    '../video/video.mp4',
+    '/video/paru-paru.mp4',
     'video/video.mp4',
-    './video/video.mp4'
+    '../video/video.mp4'
   ];
   let candidateIndex = 0;
 
   function tryNextSource() {
     if (candidateIndex >= candidates.length) {
       loadingOv.classList.remove('show');
-      showError('Unable to load video. Make sure video/video.mp4 exists and refresh.');
+      showError('Unable to load video. Please refresh the page.');
       return;
     }
     const url = candidates[candidateIndex++];
@@ -844,21 +783,18 @@
 
   async function init() {
     let sessionOK = false;
-
     try {
       const res = await fetch('/api/init', {
         credentials: 'same-origin',
         cache: 'no-store'
       });
       if (res.ok) sessionOK = true;
-    } catch (_) {
-      // Preview mode / no server → fallback
-    }
+    } catch (_) {}
 
     if (sessionOK) {
       candidateIndex = 0;
     } else {
-      candidateIndex = 1;
+      candidateIndex = 2;
     }
 
     video.preload = 'auto';
