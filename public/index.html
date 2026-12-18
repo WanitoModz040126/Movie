@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+   PARU PARU — Streaming Website v3.0
+   Theme: Material 3 · Monochromatic Teal · Dark
+   Copyright © 2024 Purtunatu (wanito). All rights reserved.
+   Unauthorized copying, distribution, or reproduction prohibited.
+  ================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0A1214">
+<meta name="referrer" content="same-origin">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>Avengers - Doomsday — Watch Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     MATERIAL 3 · MONOCHROMATIC TEAL · DARK
+     ============================================================ */
+  :root {
+    --md-primary:              #4FD8EB;
+    --md-on-primary:           #00363D;
+    --md-primary-container:    #004F58;
+    --md-on-primary-container: #97F0FF;
+
+    --md-background:           #0A1214;
+    --md-surface:              #0A1214;
+    --md-surface-1:            #101C1F;
+    --md-surface-2:            #152528;
+    --md-surface-3:            #1A2E32;
+
+    --md-on-surface:           #E0F3F6;
+    --md-on-surface-variant:   #B8D4D9;
+    --md-outline:              #82A0A6;
+    --md-outline-variant:      #2A4046;
+
+    --md-error:                #FFB4AB;
+    --md-on-error:             #3B0907;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--md-background);
+    color: var(--md-on-surface);
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+  }
+
+  /* ============ APP BAR ============ */
+  .app-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--md-surface-1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--md-primary);
+    box-shadow: 0 0 12px var(--md-primary);
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--md-on-surface);
+  }
+  .app-title span { color: var(--md-primary); }
+
+  /* ============ HERO / PLAYER ============ */
+  .hero {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .player-wrapper {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow:
+      0 0 0 1px var(--md-outline-variant),
+      0 12px 40px rgba(0,0,0,0.6),
+      0 0 60px rgba(79,216,235,0.08);
+    user-select: none;
+  }
+  video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+    object-fit: contain;
+  }
+
+  /* ============ CONTROLS ============ */
+  .controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 14px 14px;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.92) 0%,
+      rgba(0,0,0,0.55) 60%,
+      transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+  .controls.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .progress-container {
+    width: 100%;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(79,216,235,0.18);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.15s ease;
+  }
+  .progress-container:hover .progress-bar {
+    height: 6px;
+  }
+  .progress-buffered {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: rgba(79,216,235,0.35);
+    width: 0%;
+    transition: width 0.2s;
+  }
+  .progress-played {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background: var(--md-primary);
+    width: 0%;
+    box-shadow: 0 0 8px rgba(79,216,235,0.7);
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--md-on-surface);
+  }
+  .icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--md-on-surface);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .icon-btn:hover,
+  .icon-btn:active {
+    background: rgba(79,216,235,0.15);
+  }
+  .icon-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+  .icon-btn.primary {
+    color: var(--md-primary);
+  }
+  .time {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    margin: 0 10px;
+    white-space: nowrap;
+    opacity: 0.95;
+  }
+  .spacer { flex: 1; }
+
+  /* ============ LOADING ============ */
+  .loading-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.5);
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .loading-overlay.show { opacity: 1; }
+  .spinner {
+    width: 52px;
+    height: 52px;
+    border: 4px solid rgba(79,216,235,0.18);
+    border-top-color: var(--md-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ============ FULLSCREEN ============ */
+  .player-wrapper:fullscreen {
+    border-radius: 0;
+    aspect-ratio: auto;
+    width: 100vw;
+    height: 100vh;
+  }
+  .player-wrapper:fullscreen video {
+    width: 100%;
+    height: 100%;
+  }
+  .player-wrapper:-webkit-full-screen {
+    border-radius: 0;
+    aspect-ratio: auto;
+    width: 100vw;
+    height: 100vh;
+  }
+  .player-wrapper:-webkit-full-screen video {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ============ INFO SECTION ============ */
+  .info-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 16px 40px;
+  }
+  .movie-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0 14px;
+    letter-spacing: 0.3px;
+    color: var(--md-on-surface);
+  }
+  .description {
+    color: var(--md-on-surface-variant);
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+  .description strong {
+    color: var(--md-primary);
+  }
+
+  /* ============ COPYRIGHT FOOTER ============ */
+  .copyright-footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--md-outline-variant);
+    text-align: center;
+  }
+  .copyright-footer p {
+    font-size: 13px;
+    color: var(--md-on-surface-variant);
+    line-height: 1.8;
+    letter-spacing: 0.2px;
+  }
+  .copyright-footer .dev-name {
+    color: var(--md-primary);
+    font-weight: 500;
+  }
+
+  /* ============ ERROR BANNER ============ */
+  .error-banner {
+    display: none;
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    background: var(--md-error);
+    color: var(--md-on-error);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10;
+  }
+  .error-banner.show {
+    display: block;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 640px) {
+    .app-bar { padding: 12px 16px; }
+    .app-title { font-size: 17px; }
+    .hero { padding: 8px; }
+    .player-wrapper { border-radius: 14px; }
+    .movie-title { font-size: 24px; }
+    .controls { padding: 8px 10px 10px; }
+    .icon-btn { width: 38px; height: 38px; }
+    .icon-btn svg { width: 21px; height: 21px; }
+    .time { font-size: 11px; margin: 0 6px; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .app-bar { display: none; }
+    .hero { padding: 0; max-width: none; }
+    .player-wrapper {
+      border-radius: 0;
+      aspect-ratio: auto;
+      height: 100vh;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-bar">
+  <div class="brand-dot"></div>
+  <div class="app-title">Paru <span>Paru</span></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="player-wrapper" id="playerWrapper">
+      <video
+        id="video"
+        preload="metadata"
+        playsinline
+        webkit-playsinline
+        controlsList="nodownload noremoteplayback noplaybackrate nopictureinpicture"
+        disablePictureInPicture
+        disableRemotePlayback>
+        Your browser does not support the video element.
+      </video>
+
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="controls" id="controls">
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar">
+            <div class="progress-buffered" id="buffered"></div>
+            <div class="progress-played" id="played"></div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="icon-btn primary" id="playBtn" aria-label="Play">
+            <svg id="playIcon" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="backBtn" aria-label="Rewind 10 seconds">
+            <svg viewBox="0 0 24 24">
+              <path d="M11.99 5V1L7 6l4.99 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="fwdBtn" aria-label="Forward 10 seconds">
+            <svg viewBox="0 0 24 24">
+              <path d="M12.01 5V1L17 6l-4.99 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6H20c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
+            </svg>
+          </button>
+
+          <span class="time" id="timeDisplay">0:00 / 0:00</span>
+
+          <div class="spacer"></div>
+
+          <button class="icon-btn" id="muteBtn" aria-label="Mute">
+            <svg id="muteIcon" viewBox="0 0 24 24">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="fsBtn" aria-label="Fullscreen">
+            <svg id="fsIcon" viewBox="0 0 24 24">
+              <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h1 class="movie-title">Avengers - Doomsday</h1>
+
+    <p class="description">
+      <strong>Avengers - Doomsday</strong> is a leaked raw video that does not look like
+      a cinematic view because it was simply recorded by someone — and no one
+      knows who he is. There are no polished angles, no studio production, and
+      no clear origin. What you see is an authentic, uncut recording captured
+      from an unknown perspective. Press play and see it for yourself.
+    </p>
+
+    <p class="description">
+      This footage was recorded by an unknown person. It has no cinematic
+      framing, no professional editing, and no credits. The source remains
+      unidentified. Everything shown here is raw and untouched — a leaked
+      recording that speaks for itself.
+    </p>
+
+    <footer class="copyright-footer">
+      <p>Developer: <span class="dev-name">Purtunatu</span> · known as wanito</p>
+      <p>© Known as wanito. All rights reserved.</p>
+    </footer>
+  </section>
+</main>
+
+<script nonce="__NONCE__">
+(function () {
+  'use strict';
+
+  // ==========================================================
+  // ANTI-INSPECT GUARDS
+  // ==========================================================
+
+  // 1. Disable right-click
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    return false;
+  }, true);
+
+  // 2. Block dangerous shortcuts
+  document.addEventListener('keydown', e => {
+    const k = e.key;
+
+    // F12
+    if (k === 'F12') {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+Shift+I/J/C (DevTools)
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
+        ['I','J','C','i','j','c'].includes(k)) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+U (view source)
+    if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 'U')) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+S (save)
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'S')) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Ctrl+P (print)
+    if ((e.ctrlKey || e.metaKey) && (k === 'p' || k === 'P')) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Mac DevTools
+    if (e.metaKey && e.altKey && ['I','J','C','i','j','c'].includes(k)) {
+      e.preventDefault();
+      return false;
+    }
+
+    // Mac view source
+    if (e.metaKey && e.altKey && (k === 'u' || k === 'U')) {
+      e.preventDefault();
+      return false;
+    }
+  }, true);
+
+  // 3. Block copy / cut / paste
+  ['copy','cut','paste'].forEach(ev => {
+    document.addEventListener(ev, e => e.preventDefault());
+  });
+
+  // 4. Block drag
+  document.addEventListener('dragstart', e => e.preventDefault());
+
+  // 5. DevTools detection (heuristic)
+  let devtoolsTriggered = false;
+  setInterval(() => {
+    if (devtoolsTriggered) return;
+    const wDiff = window.outerWidth - window.innerWidth;
+    const hDiff = window.outerHeight - window.innerHeight;
+
+    if (wDiff > 160 || hDiff > 160) {
+      devtoolsTriggered = true;
+      document.body.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A1214;color:#FFB4AB;font-family:Roboto,sans-serif;text-align:center;padding:24px;">' +
+        '<div><h1 style="font-size:28px;margin-bottom:12px;">⚠️ Access Denied</h1>' +
+        '<p style="font-size:15px;color:#B8D4D9;">Inspect tools detected.<br>Refresh the page to continue.</p></div></div>';
+      try { console.clear(); } catch (_) {}
+    }
+  }, 1000);
+
+  // 6. Console watermark
+  try {
+    console.log('%c⚠️ STOP', 'color:#FFB4AB;font-size:48px;font-weight:bold;');
+    console.log('%cThis site is protected. Do not attempt to copy code or video.',
+      'color:#E0F3F6;font-size:14px;');
+    console.log('%cDeveloper: Purtunatu / wanito',
+      'color:#4FD8EB;font-size:14px;');
+  } catch (_) {}
+
+  // 7. Periodically clear console
+  setInterval(() => {
+    try { console.clear(); } catch (_) {}
+  }, 5000);
+
+  // 8. Anti-iframe embedding
+  if (window.top !== window.self) {
+    try { window.top.location = window.self.location; } catch (_) {}
+  }
+
+  // 9. Block automated browsers
+  if (navigator.webdriver) {
+    document.body.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0A1214;color:#FFB4AB;font-family:Roboto,sans-serif;text-align:center;padding:24px;">' +
+      '<div><h1>Automated access not allowed</h1></div></div>';
+    return;
+  }
+
+  // 10. Developer fingerprint
+  window.__PARU_DEV__ = Object.freeze({
+    developer: 'Purtunatu',
+    alias: 'wanito',
+    build: '3.0.0',
+    ts: Date.now()
+  });
+})();
+</script>
+
+<script nonce="__NONCE__">
+(function () {
+  'use strict';
+
+  // ==========================================================
+  // PLAYER + STREAMING
+  // ==========================================================
+
+  const video        = document.getElementById('video');
+  const wrapper      = document.getElementById('playerWrapper');
+  const controls     = document.getElementById('controls');
+  const playBtn      = document.getElementById('playBtn');
+  const playIcon     = document.getElementById('playIcon');
+  const backBtn      = document.getElementById('backBtn');
+  const fwdBtn       = document.getElementById('fwdBtn');
+  const muteBtn      = document.getElementById('muteBtn');
+  const muteIcon     = document.getElementById('muteIcon');
+  const fsBtn        = document.getElementById('fsBtn');
+  const fsIcon       = document.getElementById('fsIcon');
+  const timeDisplay  = document.getElementById('timeDisplay');
+  const progressBar  = document.getElementById('progressContainer');
+  const played       = document.getElementById('played');
+  const buffered     = document.getElementById('buffered');
+  const loadingOv    = document.getElementById('loadingOverlay');
+  const errorBanner  = document.getElementById('errorBanner');
+
+  const ICON_PLAY    = '<path d="M8 5v14l11-7z"/>';
+  const ICON_PAUSE   = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+  const ICON_VOL     = '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>';
+  const ICON_MUTE    = '<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>';
+  const ICON_FS      = '<path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>';
+  const ICON_EXIT_FS = '<path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>';
+
+  function fmt(t) {
+    if (!isFinite(t) || t < 0) return '0:00';
+    t = Math.floor(t);
+    const m = Math.floor(t / 60);
+    const s = t % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function showError(msg) {
+    errorBanner.textContent = msg;
+    errorBanner.classList.add('show');
+    setTimeout(() => errorBanner.classList.remove('show'), 6000);
+  }
+
+  function updatePlayIcon() {
+    playIcon.innerHTML = video.paused ? ICON_PLAY : ICON_PAUSE;
+  }
+
+  function updateMuteIcon() {
+    const muted = video.muted || video.volume === 0;
+    muteIcon.innerHTML = muted ? ICON_MUTE : ICON_VOL;
+  }
+
+  // ---- CONTROLS ----
+  playBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+
+  video.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+
+  video.addEventListener('play', updatePlayIcon);
+  video.addEventListener('pause', updatePlayIcon);
+  video.addEventListener('volumechange', updateMuteIcon);
+
+  backBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    video.currentTime = Math.max(0, video.currentTime - 10);
+  });
+
+  fwdBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+  });
+
+  muteBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    video.muted = !video.muted;
+  });
+
+  // ---- FULLSCREEN + LANDSCAPE LOCK ----
+  fsBtn.addEventListener('click', async e => {
+    e.stopPropagation();
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement;
+
+    try {
+      if (!isFs) {
+        if (wrapper.requestFullscreen) await wrapper.requestFullscreen();
+        else if (wrapper.webkitRequestFullscreen) wrapper.webkitRequestFullscreen();
+
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      } else {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+
+        if (screen.orientation && screen.orientation.unlock) {
+          try { screen.orientation.unlock(); } catch (_) {}
+        }
+      }
+    } catch (_) {}
+  });
+
+  function onFsChange() {
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    fsIcon.innerHTML = isFs ? ICON_EXIT_FS : ICON_FS;
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  // ---- PROGRESS + RESUME ----
+  video.addEventListener('timeupdate', () => {
+    const d = video.duration || 0;
+    const c = video.currentTime || 0;
+
+    played.style.width = d ? (c / d * 100) + '%' : '0%';
+    timeDisplay.textContent = fmt(c) + ' / ' + fmt(d);
+
+    if (c > 5 && d > 0 && c < d - 5) {
+      try { localStorage.setItem('pp_resume', String(c)); } catch (_) {}
+    }
+  });
+
+  video.addEventListener('loadedmetadata', () => {
+    timeDisplay.textContent = '0:00 / ' + fmt(video.duration);
+
+    try {
+      const saved = parseFloat(localStorage.getItem('pp_resume') || '0');
+      if (saved > 5 && video.duration && saved < video.duration - 5) {
+        video.currentTime = saved;
+      }
+    } catch (_) {}
+  });
+
+  video.addEventListener('progress', () => {
+    if (video.buffered.length > 0 && video.duration) {
+      const end = video.buffered.end(video.buffered.length - 1);
+      buffered.style.width = (end / video.duration * 100) + '%';
+    }
+  });
+
+  // ---- SEEK ----
+  function seekFromEvent(e) {
+    const rect = progressBar.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const ratio = Math.max(0, Math.min(1, x / rect.width));
+    if (video.duration) video.currentTime = ratio * video.duration;
+  }
+
+  let seeking = false;
+
+  progressBar.addEventListener('mousedown', e => {
+    seeking = true;
+    seekFromEvent(e);
+  });
+  window.addEventListener('mousemove', e => {
+    if (seeking) seekFromEvent(e);
+  });
+  window.addEventListener('mouseup', () => {
+    seeking = false;
+  });
+
+  progressBar.addEventListener('touchstart', e => {
+    seeking = true;
+    seekFromEvent(e);
+  }, { passive: true });
+  progressBar.addEventListener('touchmove', e => {
+    if (seeking) seekFromEvent(e);
+  }, { passive: true });
+  progressBar.addEventListener('touchend', () => {
+    seeking = false;
+  });
+
+  // ---- LOADING STATE ----
+  video.addEventListener('waiting', () => loadingOv.classList.add('show'));
+  video.addEventListener('playing', () => loadingOv.classList.remove('show'));
+  video.addEventListener('canplay', () => loadingOv.classList.remove('show'));
+  video.addEventListener('canplaythrough', () => loadingOv.classList.remove('show'));
+  video.addEventListener('stalled', () => loadingOv.classList.add('show'));
+
+  // ---- AUTO-HIDE CONTROLS ----
+  let hideTimer;
+  function showControls() {
+    controls.classList.remove('hidden');
+    clearTimeout(hideTimer);
+    if (!video.paused) {
+      hideTimer = setTimeout(() => controls.classList.add('hidden'), 3000);
+    }
+  }
+
+  wrapper.addEventListener('mousemove', showControls);
+  wrapper.addEventListener('touchstart', showControls, { passive: true });
+  video.addEventListener('play', showControls);
+  video.addEventListener('pause', () => {
+    controls.classList.remove('hidden');
+    clearTimeout(hideTimer);
+  });
+
+  // ---- KEYBOARD SHORTCUTS ----
+  document.addEventListener('keydown', e => {
+    const tag = (e.target.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    switch (e.key) {
+      case ' ':
+      case 'k':
+        e.preventDefault();
+        if (video.paused) video.play().catch(() => {});
+        else video.pause();
+        break;
+      case 'ArrowLeft':
+        video.currentTime = Math.max(0, video.currentTime - 5);
+        break;
+      case 'ArrowRight':
+        video.currentTime = Math.min(video.duration || 0, video.currentTime + 5);
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        video.volume = Math.min(1, video.volume + 0.1);
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        video.volume = Math.max(0, video.volume - 0.1);
+        break;
+      case 'f':
+      case 'F':
+        fsBtn.click();
+        break;
+      case 'm':
+      case 'M':
+        muteBtn.click();
+        break;
+    }
+  });
+
+  // ==========================================================
+  // ROBUST VIDEO LOADING
+  // Try session first → server video → relative fallbacks
+  // ==========================================================
+  const candidates = [
+    '/video/video.mp4',
+    '../video/video.mp4',
+    'video/video.mp4',
+    './video/video.mp4'
+  ];
+  let candidateIndex = 0;
+
+  function tryNextSource() {
+    if (candidateIndex >= candidates.length) {
+      loadingOv.classList.remove('show');
+      showError('Unable to load video. Make sure video/video.mp4 exists and refresh.');
+      return;
+    }
+    const url = candidates[candidateIndex++];
+    video.src = url;
+    video.load();
+  }
+
+  video.addEventListener('error', () => {
+    tryNextSource();
+  });
+
+  async function init() {
+    let sessionOK = false;
+
+    try {
+      const res = await fetch('/api/init', {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      if (res.ok) sessionOK = true;
+    } catch (_) {
+      // Preview mode / no server → fallback
+    }
+
+    if (sessionOK) {
+      candidateIndex = 0;
+    } else {
+      candidateIndex = 1;
+    }
+
+    video.preload = 'auto';
+    tryNextSource();
+  }
+
+  updatePlayIcon();
+  updateMuteIcon();
+  init();
+})();
+</script>
+</body>
+</html>
