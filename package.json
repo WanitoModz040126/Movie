@@ -1,7 +1,7 @@
 {
-  "name": "paru-paru",
-  "version": "3.0.0",
-  "description": "Paru Paru — Secure streaming website by Purtunatu (wanito)",
+  "name": "avengers-doomsday",
+  "version": "4.0.0",
+  "description": "Avengers - Doomsday — Secure streaming website by Purtunatu (wanito)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
